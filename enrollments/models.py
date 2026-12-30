@@ -1,3 +1,23 @@
-from django.db import models
 
-# Create your models here.
+from django.db import models
+from django.conf import settings
+from courses.models import Course
+
+
+class Enrollment(models.Model):
+
+    student= models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        limit_choices_to={'groups__name': 'Intern'}
+    )
+
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE
+    )
+
+    enrolled_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student.username} - {self.course.title}"

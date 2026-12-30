@@ -1,20 +1,12 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import  CustomUser,UserProfile
+
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
+    pass
+   
 
-    fieldsets=UserAdmin.fieldsets+(
-        ('Role Information',{
-            'fields':('role',)
-        }),
-    )
-
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Role Information', {
-            'fields': ('role',)
-        }),
-    )
 
 
 admin.site.register(UserProfile)

@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>Learn Hub</title>
+    </head>
+    <body>
+        <h2>Learn Hub</h2>
+        <form method='POST'>
+            {% csrf_token%}
+            {{form.as_p}}
+            <button type="submit">Login</button>
+
+        </form>
+
+    </body>
+</html>
