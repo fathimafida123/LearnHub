@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instructor Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Instructor Dashboard</h1>
+
+    <h3>Instructor Responsibilities</h3>
+
+    <ul>
+        <li>Manage Assigned Courses</li>
+        <li>Upload Learning Materials</li>
+        <li>View Enrolled Interns</li>
+    </ul>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

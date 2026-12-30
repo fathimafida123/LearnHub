@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intern Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Intern Dashboard</h1>
+
+    <h3>Intern Activities</h3>
+
+    <ul>
+        <li>Browse Courses</li>
+        <li>Enroll in Courses</li>
+        <li>Access Learning Materials</li>
+    </ul>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

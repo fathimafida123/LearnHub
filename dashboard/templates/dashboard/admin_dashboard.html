@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Admin Dashboard</h1>
+
+    <h3>Admin Responsibilities</h3>
+
+    <ul>
+        <li>Manage Users</li>
+        <li>Manage Courses</li>
+        <li>Manage Learning Materials</li>
+    </ul>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
