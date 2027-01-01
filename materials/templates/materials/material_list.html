@@ -1,0 +1,40 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Materials</title>
+</head>
+<body>
+
+    <h1>Learning Materials</h1>
+
+    {% for material in materials %}
+
+        <div>
+            <h3>{{ material.title }}</h3>
+
+            <p>Course: {{ material.course.title }}</p>
+
+            {% if material.file %}
+                <a href="{{ material.file.url }}" target="_blank">
+                    View File
+                </a>
+            {% endif %}
+
+            {% if material.url %}
+                <p>
+                    <a href="{{ material.url }}" target="_blank">
+                        Open Learning Link
+                    </a>
+                </p>
+            {% endif %}
+        </div>
+
+        <hr>
+
+    {% empty %}
+        <p>No learning materials available.</p>
+    {% endfor %}
+
+</body>
+</html>

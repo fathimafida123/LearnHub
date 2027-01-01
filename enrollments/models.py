@@ -3,7 +3,6 @@ from django.db import models
 from django.conf import settings
 from courses.models import Course
 
-
 class Enrollment(models.Model):
 
     student= models.ForeignKey(
@@ -18,6 +17,10 @@ class Enrollment(models.Model):
     )
 
     enrolled_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        permissions=[
+            ('can_manage_enrollments','Can manage enrollments')
+        ]
 
     def __str__(self):
         return f"{self.student.username} - {self.course.title}"

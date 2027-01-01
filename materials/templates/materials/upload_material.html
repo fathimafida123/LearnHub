@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Learning Material</title>
+</head>
+<body>
+
+    <h1>Upload Learning Material</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Upload Material</button>
+    </form>
+
+</body>
+</html>

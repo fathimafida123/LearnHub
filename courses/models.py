@@ -21,5 +21,9 @@ class Course(models.Model):
     )
     created_at=models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        permissions=[
+            ('can_publish_course','Can publish course'),
+        ]
     def __str__(self):
         return self.title

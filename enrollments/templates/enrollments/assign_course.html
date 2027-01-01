@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Course</title>
+</head>
+<body>
+
+    <h2>Assign Course to Intern</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Assign Course</button>
+    </form>
+
+</body>
+</html>
