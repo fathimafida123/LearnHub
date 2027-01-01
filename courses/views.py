@@ -3,7 +3,8 @@ from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from .models import Course
 from django.contrib import messages
-from .forms import CourseForm
+from django.db import transaction
+from .forms import CourseForm,MaterialFormSet
 
 def course_list(request):
     if request.user.groups.filter(name='Admin').exists():
