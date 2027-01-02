@@ -2,11 +2,26 @@
 <html>
 <head>
     <title>LearnHub Courses</title>
+    <style>
+        .success-message {
+        background-color: lightgreen;
+        color: darkgreen;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    </style>
 </head>
+
 <body>
 
     <h2>Available Courses</h2>
-   
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
     {% for course in courses %}
 
         <h3>{{ course.title }}</h3>
@@ -53,6 +68,16 @@
     {% empty %}
         <p>No courses available.</p>
     {% endfor %}
+    <script>
+        setTimeout(function() {
+            let messages = document.querySelectorAll('.success-message');
+
+            messages.forEach(function(message) {
+                message.style.display = 'none';
+            });
+        }, 3000);
+    </script>
+    
 
 </body>
 </html>
