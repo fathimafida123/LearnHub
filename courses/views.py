@@ -5,11 +5,14 @@ from .models import Course
 from django.contrib import messages
 from django.db import transaction
 from .forms import CourseForm,MaterialFormSet
+from django.views.decorators.http import require_POST
 
 def course_list(request):
-    if request.user.groups.filter(name='Admin').exists():
+    is_admin=request.user.groups.filter(name='Admin').exists()
+    is_instructor=request.user.groups.filter(name='instructor').exists()
+    if is_admin:
         courses=Course.objects.all()
-    elif request.user.groups.filter(name='instructor').exists():
+    elif is_instructor:
         courses=Course.objects.filter(instructor=request.user)
     elif request.user.groups.filter(name='Intern').exists():
         courses = Course.objects.filter(students=request.user)
@@ -18,7 +21,9 @@ def course_list(request):
     return render(
         request,
         'courses/course_list.html',
-        {'courses':courses}
+        {'courses':courses,
+         'is_admin':is_admin,
+         'is_instructor':is_instructor}
 
     )        
 
@@ -121,3 +126,32 @@ def edit_course(request,course_id):
         }
 
     )    
+
+@login_required
+@require_POST
+
+def delete_course(request,course_id):
+
+    is_admin=request.user.groups.filter(name='Admin').exists()
+    is_instructor=request.user.groups.filter(name='instructor').exists()
+
+    if not is_admin and not is_instructor:
+        return HttpResponse('you are not allowed to delete courses')
+    if not request.user.has_perm('courses.can_publish_course'):
+        return HttpResponse('you dont have permission to delete course')
+    if is_admin:
+        course =get_object_or_404(
+            Course,
+            id=course_id
+        )
+    else:
+        course=get_object_or_404(
+            Course,
+            id=course_id,
+            instructor=request.user
+        )    
+    course.delete()
+
+    messages.success(request,'Course deleted Successfully')
+    return redirect('course_list')
+
