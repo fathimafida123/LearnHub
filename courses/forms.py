@@ -32,6 +32,6 @@ MaterialFormSet=inlineformset_factory(
     Course,
     LearningMaterial,
     fields=['title','file','url'],
-    extra=1,
+    extra=3,
     can_delete=True
 )

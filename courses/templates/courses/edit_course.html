@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Course</title>
+</head>
+<body>
+
+    <h2>Edit Course</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <h3>Course Details</h3>
+
+        {{ form.as_p }}
+
+        <hr>
+
+        <h3>Learning Materials</h3>
+
+        {{ formset.management_form }}
+
+        {% for material_form in formset %}
+
+            <div>
+                <h4>Material {{ forloop.counter }}</h4>
+
+                {{ material_form.as_p }}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">Update Course</button>
+
+    </form>
+
+</body>
+</html>

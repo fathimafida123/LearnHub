@@ -8,9 +8,39 @@
     <h2>Available Courses</h2>
 
     {% for course in courses %}
+
         <h3>{{ course.title }}</h3>
+
         <p>{{ course.description }}</p>
+
+        <h4>Learning Materials</h4>
+
+        {% for material in course.learningmaterial_set.all %}
+
+            <p>{{ material.title }}</p>
+
+            {% if material.file %}
+                <a href="{{ material.file.url }}" target="_blank">
+                    View File
+                </a>
+            {% endif %}
+
+            {% if material.url %}
+                <a href="{{ material.url }}" target="_blank">
+                    Open URL
+                </a>
+            {% endif %}
+
+        {% empty %}
+            <p>No materials available.</p>
+        {% endfor %}
+
+        <a href="{% url 'edit_course' course.id %}">
+            Edit Course
+        </a>
+
         <hr>
+
     {% empty %}
         <p>No courses available.</p>
     {% endfor %}
